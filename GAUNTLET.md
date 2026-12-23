@@ -33,3 +33,4 @@ Thirty rounds of looking for something wrong, fixing it, and looking again. Each
 | 27 | Are the facts true? | "The same names… 108 to a round" wrapped badly | Reworded. The musicians' lines come from their public posts | Both links open |
 | 28 | Reading the code | An instrument tapped just after Pause was cut off, and fast switching stacked sounds | Each start has its own channel, and the last one fades | 30 fast switches peak at 0.58, with no clipping |
 | 29 | Reading the whole page | The two names sat at different heights on desktop, and "Questions" dropped to its own line in the phone footer | Both lined up; the turning earring also starts loading sooner | Seen in full at 390 and 1440 |
+| 30 | The live page | Nothing | No change | The published files match this folder; no overflow or errors at 390 and 1440, and sound plays at all three audio rates |
