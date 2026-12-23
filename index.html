@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harinam Radio: chanting, day and night</title>
+<meta name="description" content="Kirtan, japa and bhajans around the clock, free to listen. And a pair of gold block earrings that play the station. Concept mockup.">
+<meta name="theme-color" content="#b3124e">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/kartal.webp">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the station</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="petal" d="M0-2.35C-.5-3.3-.95-4.2-.82-4.95-.72-5.5-.25-5.75 0-6 .25-5.75.72-5.5.82-4.95.95-4.2.5-3.3 0-2.35Z"/>
+    <g id="flower">
+      <use href="#petal"/><use href="#petal" transform="rotate(22.5)"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(67.5)"/>
+      <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(112.5)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(157.5)"/>
+      <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(202.5)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(247.5)"/>
+      <use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(292.5)"/><use href="#petal" transform="rotate(315)"/><use href="#petal" transform="rotate(337.5)"/>
+      <circle r="1.5"/>
+    </g>
+    <path id="arch" d="M0 240V112C0 82 9 63 30 53 33 32 54 22 72 27 79 13 91 7 100 0 109 7 121 13 128 27 146 22 167 32 170 53 191 63 200 82 200 112V240Z"/>
+    <clipPath id="arch-clip"><use href="#arch"/></clipPath>
+  </defs>
+</svg>
+
+<header class="hero cloth" id="top">
+  <nav class="bar" aria-label="Page">
+    <a class="mark" href="#top">Harinam Radio</a>
+    <a class="to" href="#earrings">Earrings</a>
+  </nav>
+
+  <div class="dial" id="dial">
+    <svg class="beads" viewBox="-64 -64 128 128" aria-hidden="true">
+      <circle class="strand" r="57" pathLength="108"/>
+      <circle class="told" id="told" r="57" pathLength="108" transform="rotate(-90)"/>
+    </svg>
+    <div class="ring" id="ring" aria-hidden="true"></div>
+    <div class="pulses" id="pulses" aria-hidden="true"><i></i><i></i><i></i></div>
+    <button class="disc" id="disc" type="button" tabindex="-1" aria-hidden="true">
+      <img id="brass" src="img/kartal.webp" width="1100" height="1100" alt="">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.2v15.6L20 12Z"/><path class="i-pause" d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+    </button>
+  </div>
+
+  <div class="say">
+    <h1>Chanting, day&nbsp;and night.</h1>
+    <p>Kirtan, japa and bhajans around the clock. Free to listen, with nothing to buy.</p>
+    <div class="acts">
+      <button class="listen" type="button" data-listen><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.2v15.6L20 12Z"/><path class="i-pause" d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg><span>Listen now</span></button>
+      <a class="peek" href="#earrings"><img src="img/earring.webp" width="260" height="840" alt=""><span>See the earrings that play it</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="air" id="on-air" data-live="true" aria-labelledby="air-h">
+  <div class="wrap">
+    <h2 id="air-h">On air</h2>
+    <figure class="niche" id="niche">
+      <svg class="alcove" viewBox="0 0 200 240" aria-hidden="true"><use href="#arch" class="a1"/><use href="#arch" class="a2" transform="translate(13 16) scale(.87 .934)"/></svg>
+      <img class="lamp off" src="img/lamp-off.webp" width="560" height="600" alt="">
+      <img class="lamp on" src="img/lamp-on.webp" width="560" height="600" alt="">
+      <svg class="flame" viewBox="-4 -12 8 12" aria-hidden="true"><path class="f1" d="M0 0C-2.6-.6-3.4-3-2.8-5.2-2.2-7.4-.4-8.6 0-11.6 .8-8.8 2.6-7.4 3-5.1 3.4-2.8 2.4-.5 0 0Z"/><path class="f2" d="M0-.3C-1.5-.7-1.9-2.2-1.5-3.6-1.1-5-.2-5.7 0-7.2 .5-5.7 1.4-4.9 1.6-3.5 1.8-2 1.3-.6 0-.3Z"/></svg>
+    </figure>
+
+    <div class="now" aria-live="polite">
+      <div class="when-live">
+        <strong class="badge">Live</strong>
+        <h3>[Musician] is chanting now</h3>
+        <p>The playlist has stepped aside. It picks up again when they finish.</p>
+      </div>
+      <div class="when-list">
+        <strong class="badge">Playlist</strong>
+        <h3>Hare Krishna maha&#8209;mantra</h3>
+        <p>Traditional kirtan, from the prerecorded playlist.</p>
+      </div>
+      <dl>
+        <dt>Next live session</dt>
+        <dd>[Day, time] <span>with [Musician]</span></dd>
+      </dl>
+      <p class="key">The lamp is the live sign. When it is lit, someone is chanting at this moment. When it is out, the playlist carries on.</p>
+      <fieldset class="mock">
+        <legend>Mockup control: show the station</legend>
+        <label><input type="radio" name="state" id="state-live" value="live" checked><span>Live</span></label>
+        <label><input type="radio" name="state" id="state-list" value="list"><span>On the playlist</span></label>
+      </fieldset>
+    </div>
+
+    <div class="forms">
+      <h3 class="forms-h">What you’ll hear</h3>
+      <ul id="forms">
+        <li data-form="kirtan"><button type="button"><b>Kirtan</b><span>One voice calls, everyone answers.</span><svg class="strip" aria-hidden="true"></svg></button></li>
+        <li data-form="japa"><button type="button"><b>Japa</b><span>The same names, said quietly on beads. 108 to a round.</span><svg class="strip" aria-hidden="true"></svg></button></li>
+        <li data-form="bhajan"><button type="button"><b>Bhajan</b><span>Devotional songs, slow and close.</span><svg class="strip" aria-hidden="true"></svg></button></li>
+      </ul>
+      <p class="note">Tap one to hear a sketch of it. The sound on this page is played by your browser and stands in for the real recordings.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wear" id="earrings" aria-labelledby="wear-h">
+  <div class="wrap head">
+    <h2 id="wear-h">Wear the station.</h2>
+    <p>Two slim gold blocks that clip on, so you don’t need pierced ears. Each holds a small open-ear speaker, connects to your phone by Bluetooth and plays Harinam Radio.</p>
+  </div>
+
+  <div class="wrap pair">
+    <figure class="worn">
+      <svg viewBox="0 0 800 860" role="img" aria-label="A person seen from the side with eyes closed, listening. A slim gold bar hangs from their ear, about as long as the ear itself. Flowers are tied in their hair.">
+<defs><clipPath id="wc"><rect width="800" height="860"/></clipPath></defs>
+<g clip-path="url(#wc)">
+<rect width="800" height="860" fill="#f7a81b"/>
+<!-- neck and face -->
+<path fill="#7d3b22" d="M210 640C250 740 235 800 190 870H760C700 780 660 650 650 380L430 400Z"/>
+<path fill="#a4552f" d="M-10-10H620V430C600 470 540 480 500 520 480 600 440 660 350 706 250 752 110 780-10 786Z"/>
+<path fill="#bb6a3d" d="M-10 60H300C330 220 330 420 270 560 200 650 90 690-10 700Z"/>
+<circle cx="150" cy="480" r="88" fill="#c9693f"/>
+<!-- closed eye, brow, corner of a smile -->
+<path fill="#2c0616" d="M26 292C70 338 150 344 214 296 222 290 230 296 224 304 164 366 66 362 18 302 14 294 20 286 26 292Z"/>
+<path fill="none" stroke="#2c0616" stroke-width="7" stroke-linecap="round" d="M196 322 226 344M168 340 188 366M136 350 146 378M100 350 100 378"/>
+<path fill="#2c0616" d="M-10 196C70 150 170 156 246 214 252 220 246 226 238 222 160 186 70 184-10 226Z"/>
+<path fill="none" stroke="#6b2a1a" stroke-width="9" stroke-linecap="round" d="M-10 626C40 636 84 622 112 588M108 570C122 576 128 588 126 602"/>
+<!-- ear -->
+<path fill="#a4552f" stroke="#6b2a1a" stroke-width="7" d="M462 356C436 268 470 214 536 214 606 214 632 274 616 346 604 400 568 424 556 462 546 500 494 504 482 462 476 436 478 408 462 356Z"/>
+<path fill="#7d3b22" d="M482 330C466 272 492 242 538 242 588 242 604 288 592 338 582 380 556 398 544 428 534 398 556 366 558 328 560 292 546 276 526 278 502 280 492 304 482 330Z"/>
+<path fill="#6b2a1a" d="M486 366C504 346 526 340 534 352 542 372 522 402 502 404 490 398 484 384 486 366Z"/>
+<path fill="#bb6a3d" d="M464 352C484 350 500 366 498 386 494 402 482 404 478 400 474 384 470 370 464 352Z"/>
+<!-- hair, swept back into a knot -->
+<path fill="#2c0616" d="M96-10C190 40 270 96 324 176 356 226 384 288 424 372 430 330 430 296 442 262 460 204 510 182 562 192 626 206 650 262 640 330 632 390 622 440 640 520 664 560 690 540 700 500L810 520V-10Z"/>
+<g fill="none" stroke="#7a2146" stroke-width="6" stroke-linecap="round">
+<path d="M190 14C300 70 380 130 440 206"/><path d="M280-6C400 50 500 110 590 180"/><path d="M390-6C500 40 600 100 672 190"/><path d="M500-6C590 30 660 80 716 150"/><path d="M340 160C366 190 392 226 414 268"/><path d="M660 300C654 360 652 420 662 490"/>
+</g>
+<circle cx="770" cy="330" r="142" fill="#2c0616"/>
+<g fill="none" stroke="#7a2146" stroke-width="6" stroke-linecap="round"><path d="M690 260C740 220 790 220 810 230"/><path d="M676 330C730 280 780 280 810 290"/><path d="M690 400C730 350 780 344 810 350"/></g>
+<!-- flowers tied round the knot -->
+<g><g fill="#fff4f2"><use href="#flower" transform="translate(694 172) scale(6.6)"/><use href="#flower" transform="translate(632 252) scale(6.4) rotate(9)"/><use href="#flower" transform="translate(624 420) scale(6.4) rotate(4)"/><use href="#flower" transform="translate(690 500) scale(6.6) rotate(12)"/><use href="#flower" transform="translate(774 146) scale(6.4) rotate(5)"/></g>
+<g fill="#b3124e"><use href="#flower" transform="translate(612 336) scale(7.4) rotate(6)"/><use href="#flower" transform="translate(770 540) scale(7) rotate(3)"/></g></g>
+<!-- shawl -->
+<path fill="#b3124e" d="M150 870C250 800 420 800 560 730 650 690 740 640 810 640V870Z"/>
+<path fill="none" stroke="#f9cdd2" stroke-width="7" d="M196 872C300 826 440 826 586 756 670 716 750 676 810 672"/>
+<g fill="#f7a81b"><use href="#petal" transform="translate(262 866) rotate(-6) scale(3.4)"/><use href="#petal" transform="translate(330 856) rotate(-8) scale(3.4)"/><use href="#petal" transform="translate(398 848) rotate(-10) scale(3.4)"/><use href="#petal" transform="translate(466 834) rotate(-14) scale(3.4)"/><use href="#petal" transform="translate(534 812) rotate(-22) scale(3.4)"/><use href="#petal" transform="translate(600 782) rotate(-26) scale(3.4)"/><use href="#petal" transform="translate(664 752) rotate(-25) scale(3.4)"/><use href="#petal" transform="translate(730 728) rotate(-18) scale(3.4)"/><use href="#petal" transform="translate(794 714) rotate(-10) scale(3.4)"/></g>
+<!-- the earring: shadow, then the real thing -->
+<path fill="#6b2a1a" d="M500 470 556 482 552 690 508 676Z"/>
+<image href="img/worn.webp" x="488" y="436" width="54" height="216" preserveAspectRatio="xMidYMin meet"/>
+<!-- what it says, rising to the ear -->
+<g class="says" fill="#fff4f2"><path d="M514 424C508 416 508 408 514 398 520 408 520 416 514 424Z"/><path d="M494 414C484 410 480 402 480 390 491 395 496 402 494 414Z"/><path d="M534 414C532 402 537 395 548 390 548 402 544 410 534 414Z"/></g>
+</g></svg>
+      <figcaption><h3>On the ear</h3><p>The speaker is in the top end and faces up. Nothing goes inside your ear, so you still hear the people around you.</p></figcaption>
+    </figure>
+    <figure class="turn">
+      <div class="stage" id="stage"><div class="sprite" id="sprite" role="img" aria-label="One slim gold earring, turning. The front is plain, sixteen petals run down each side, a speaker grille is in the top end, and a sprung clip with a soft pink cushion is on the back."></div></div>
+      <label class="spin"><span>Turn it over</span><input type="range" id="spin" min="0" max="35" value="33" aria-label="Turn the earring"></label>
+      <figcaption><h3>Plain in front, carved at the sides</h3><p>Sixteen petals run down each side, one for each name in the mantra. The pink strip on the back lets Bluetooth through the metal.</p></figcaption>
+    </figure>
+  </div>
+
+  <div class="rest">
+    <img src="img/case.webp" width="1200" height="1080" loading="lazy" alt="An open wooden case with a pink lining. Two slim gold earrings lie in it, and a pink cable is plugged into the side.">
+    <div><h3>Charging</h3><p>They rest in a wooden case carved with the same flower, and charge while they lie there. A small light on the front shows when it is plugged in.</p>
+    <p class="tbd">Charging time <b>[DECIDE]</b></p></div>
+  </div>
+
+  <div class="wrap unbox">
+    <img src="img/box.webp" width="960" height="1200" loading="lazy" alt="Seen from above: the closed carved case, two slim gold earrings, two soft pink cushions and a coiled pink cable.">
+    <div><h3>In the box</h3>
+      <ul><li>The earrings, one pair</li><li>Charging case</li><li>USB-C cable</li><li>Spare cushions for the clips</li></ul>
+      <p class="tbd">Proposed contents</p></div>
+  </div>
+
+  <div class="wrap">
+    <div class="buy">
+      <div><h3>Gold block earrings, one pair</h3><p class="price">Price <b>TBA</b></p></div>
+      <div><button type="button" disabled>Checkout not open</button>
+      <p>This is a concept page. Nothing can be bought here and no details are taken.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="who" id="musicians" aria-labelledby="who-h">
+  <div class="wrap">
+    <h2 id="who-h">Who’s chanting</h2>
+    <p class="lead">Names and portraits go in these windows once the musicians are confirmed. Until then, their instruments. Tap one to hear it.</p>
+    <ul>
+      <li><button type="button" data-hear="tanpura"><svg viewBox="0 0 200 240" role="img" aria-label="A tanpura"><g clip-path="url(#arch-clip)"><rect width="200" height="240" fill="#b3124e"/>
+<g transform="rotate(16 100 140)"><path fill="#2c0616" d="M92-6h16v150H92Z"/><path fill="#7a2146" d="M92-6h5v150h-5Z"/><ellipse cx="100" cy="192" rx="50" ry="48" fill="#e58f00"/><path fill="#f7a81b" d="M100 144c28 0 50 21 50 48 0 6-1 12-3 17-14-34-44-54-78-54 8-7 19-11 31-11Z"/><path fill="#2c0616" d="M84 128h32l6 22H78Z"/><rect x="82" y="196" width="36" height="7" rx="3" fill="#fff4f2"/><path stroke="#fff4f2" stroke-width="1.6" d="M95 0v200M98.500 0v200M102 0v200M105.500 0v200"/><g fill="#fff4f2"><rect x="80" y="40" width="12" height="6" rx="3"/><rect x="108" y="52" width="12" height="6" rx="3"/><rect x="80" y="64" width="12" height="6" rx="3"/><rect x="108" y="28" width="12" height="6" rx="3"/></g><g fill="#b3124e"><use href="#flower" transform="translate(100 222) scale(2)"/></g></g></g></svg>
+<h3>[Name]</h3><b>Lead voice</b></button><p>Sings the call over the tanpura’s drone. Everyone else answers.</p></li>
+<li><button type="button" data-hear="mridanga"><svg viewBox="0 0 200 240" role="img" aria-label="A mridanga drum"><g clip-path="url(#arch-clip)"><rect width="200" height="240" fill="#2c0616"/>
+<g transform="rotate(-14 100 150)"><path fill="#c04a1c" d="M22 124C60 88 124 82 178 120V186C124 222 60 212 22 178Z"/><path fill="#8f2f12" d="M22 158C70 196 130 196 178 162V186C124 222 60 212 22 178Z"/><path fill="none" stroke="#f9cdd2" stroke-width="3" d="M24 128 44 184 58 104 78 198 94 94 114 202 128 92 148 198 158 106 174 178M24 176 44 114M58 192 78 98M94 202 114 92M128 204 148 100M158 192 174 124"/><ellipse cx="23" cy="151" rx="12" ry="29" fill="#fff4f2"/><ellipse cx="22" cy="151" rx="6" ry="14" fill="#2c0616"/><path fill="#f7a81b" d="M172 112c10 0 16 18 16 41s-6 41-16 41-8-18-8-41 -2-41 8-41Z"/><path fill="none" stroke="#b3124e" stroke-width="7" stroke-linecap="round" d="M30 122C40 40 150 30 172 112"/></g></g></svg>
+<h3>[Name]</h3><b>Mridanga</b></button><p>The two-headed clay drum. One hand walks, the other dances.</p></li>
+<li><button type="button" data-hear="harmonium"><svg viewBox="0 0 200 240" role="img" aria-label="A harmonium"><g clip-path="url(#arch-clip)"><rect width="200" height="240" fill="#f9cdd2"/>
+<path fill="#b3124e" d="M34 84 166 70 172 150 28 150Z"/><path fill="none" stroke="#f9cdd2" stroke-width="3" d="M33 97 167 85M32 110 168 100M31 123 169 115M30 136 170 130"/><path fill="#7d3b22" d="M16 146H184V222H16Z"/><path fill="#a4552f" d="M16 146H184V160H16Z"/><path fill="#fff4f2" d="M26 164H174V192H26Z"/><path stroke="#2c0616" stroke-width="1.600" d="M39.500 164v28M53 164v28M66.500 164v28M80 164v28M93.500 164v28M107 164v28M120.500 164v28M134 164v28M147.500 164v28M161 164v28"/><path fill="#2c0616" d="M35 164h9v17h-9ZM49 164h9v17h-9ZM76 164h9v17h-9ZM89 164h9v17h-9ZM103 164h9v17h-9ZM130 164h9v17h-9ZM143 164h9v17h-9Z"/><g fill="#f7a81b"><circle cx="50" cy="207" r="6"/><circle cx="75" cy="207" r="6"/><circle cx="100" cy="207" r="6"/><circle cx="125" cy="207" r="6"/><circle cx="150" cy="207" r="6"/></g><path fill="#2c0616" d="M28 222h20v10H28ZM152 222h20v10h-20Z"/><g fill="#f7a81b"><use href="#flower" transform="translate(100 110) scale(4.200)"/></g></g></svg>
+<h3>[Name]</h3><b>Harmonium</b></button><p>Hand-pumped reeds. Holds the note until everyone has found it.</p></li>
+<li><button type="button" data-hear="kartal"><svg viewBox="0 0 200 240" role="img" aria-label="A pair of brass kartals"><g clip-path="url(#arch-clip)"><rect width="200" height="240" fill="#8a0c3c"/><path fill="none" stroke="#fff4f2" stroke-width="5" stroke-linecap="round" d="M70 118C40 20 160 10 134 176"/><circle cx="74" cy="123" r="52" fill="#4d0522"/><image href="img/kartal.webp" x="18" y="66" width="104" height="104"/><circle cx="138" cy="183" r="52" fill="#4d0522"/><image href="img/kartal.webp" x="82" y="126" width="104" height="104"/><g fill="#fff4f2"><circle cx="70" cy="118" r="7"/><circle cx="134" cy="178" r="7"/></g></g></svg>
+<h3>[Name]</h3><b>Kartals</b></button><p>Small brass cymbals. The round one at the top of this page is a kartal.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq cloth" id="questions" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Questions</h2>
+    <dl>
+      <div><dt>Do I need my phone?</dt><dd>[DECIDE]</dd></div>
+      <div><dt>How long is the battery?</dt><dd>[DECIDE]</dd></div>
+      <div><dt>Can others hear it?</dt><dd>[DECIDE]</dd></div>
+      <div><dt>Where does the money go?</dt><dd>[DECIDE]</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="vow">Listening never requires buying.</p>
+    <button class="listen" type="button" data-listen><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.2v15.6L20 12Z"/><path class="i-pause" d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg><span>Listen now</span></button>
+    <nav aria-label="Sections"><a href="#on-air">On air</a><a href="#earrings">Earrings</a><a href="#musicians">Who’s chanting</a><a href="#questions">Questions</a></nav>
+    <p class="fine">Harinam Radio is a concept mockup. Words in [brackets] are still to be decided.</p>
+  </div>
+  <p class="deva" lang="sa" aria-hidden="true">हरिनाम</p>
+</footer>
+
+<div class="player" id="player" hidden>
+  <button type="button" data-listen aria-label="Pause"><img src="img/kartal.webp" width="56" height="56" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.2v15.6L20 12Z"/><path class="i-pause" d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg></button>
+  <p><b id="p-word">Hare</b><span id="p-what">Live</span></p>
+  <p class="count"><b id="p-bead">0</b><span>of 108 beads</span></p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
