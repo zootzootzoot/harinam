@@ -171,17 +171,30 @@ function stop() {
   setTimeout(() => { if (!playing) ctx.suspend(); }, 420);
   brass.style.transform = ''; paint();
 }
+// the small player steps in only when no other Listen button is on screen
+let begun = false;
+const seen = new Set();
+const dock = () => { player.hidden = !begun || seen.size > 0; };
+const eye = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); dock(); }, { threshold: .6 });
+listen.filter(b => !player.contains(b)).forEach(b => eye.observe(b));
 const isLive = () => air.dataset.live === 'true';
 function paint() {
   document.documentElement.classList.toggle('playing', playing);
   for (const b of listen) { const s = $('span', b); if (s) s.textContent = playing ? 'Pause' : 'Listen now'; else b.setAttribute('aria-label', playing ? 'Pause' : 'Listen now'); }
-  if (playing) player.hidden = false;
-  $('#p-what').textContent = !playing ? 'Paused' : isLive() ? 'Live: [Musician]' : { kirtan: 'Kirtan', japa: 'Japa', bhajan: 'Bhajan' }[form] + ', from the playlist';
+  if (playing) begun = true;
+  dock();
+  $('#p-what').textContent = !playing ? 'Paused' : isLive() ? 'Preview of a live session' : { kirtan: 'Kirtan', japa: 'Japa', bhajan: 'Bhajan' }[form] + ', from the playlist';
   $$('#forms li').forEach(li => { const on = playing && li.dataset.form === form; li.classList.toggle('now-on', on); $('button', li).setAttribute('aria-pressed', on); });
 }
 listen.forEach(b => b.addEventListener('click', () => playing ? stop() : start()));
 $('#disc').addEventListener('click', () => { if (playing) stop(); else { start(); hit(bank.ting, ctx.currentTime + .02, .3, 0, 1, out); } });
-$$('[name=state]').forEach(r => r.addEventListener('change', () => { air.dataset.live = r.value === 'live'; paint(); }));
+// nobody is live yet, so the lamp doubles as a preview of what it will look like
+const lamp = [$('#light'), $('#light2')];
+lamp.forEach(b => b.addEventListener('click', () => {
+  const on = !isLive(); air.dataset.live = on;
+  lamp[0].setAttribute('aria-pressed', on); lamp[1].textContent = on ? 'Put it out' : 'Light it to see';
+  paint();
+}));
 
 /* ---------- three printed notations ---------- */
 const NS = 'http://www.w3.org/2000/svg', marks = {};
