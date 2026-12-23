@@ -8,4 +8,4 @@ Live at https://zootzootzoot.github.io/harinam/
 - `art/`: how the pictures are made. `render.py` runs in Blender, `compose.py` turns the renders into web images, `print.py` writes the cloth and borders.
 - `GAUNTLET.md`: what each review round found and changed.
 
-Nothing can be bought. Words in [brackets] are still to be decided. The sound is made in the browser and stands in for real recordings.
+Nothing can be bought. Facts that are not settled say "to be announced". The sound is made in the browser and stands in for real recordings.

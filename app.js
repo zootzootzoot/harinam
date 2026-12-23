@@ -47,7 +47,7 @@ const FORMS = {
   japa:   { beat: .34, reed: 0, drone: .62, drum: 0, bell: 0, click: 1 },
   bhajan: { beat: 1.16, reed: .17, drone: .72, drum: 0, bell: .55, click: 0 },
 };
-let ctx, out, bus, bank, timer, raf, playing = false, form = 'kirtan', next = 0, step = 0, dronAt = 0, dronI = 0, queue = [];
+let ctx, out, room, bus, bank, nap, stale = false, timer, raf, playing = false, form = 'kirtan', next = 0, step = 0, dronAt = 0, dronI = 0, queue = [];
 
 const SR = 44100;                              // fixed, so sounds can be made before there is a context
 function buffer(sec, fn) {
@@ -107,15 +107,22 @@ const rest = window.requestIdleCallback || (f => setTimeout(f, 60));
 function warm() { const k = Object.keys(KIT).find(k => !made[k]); if (k) rest(() => { make(k); warm(); }); }
 addEventListener('load', () => setTimeout(warm, 400));
 
+// every start plays into its own channel, and the last one fades out under it
+function freshBus() {
+  const old = bus;
+  if (old) { old.gain.setTargetAtTime(0, ctx.currentTime, .05); setTimeout(() => old.disconnect(), 600); }
+  bus = ctx.createGain(); bus.connect(out); bus.connect(room);
+}
+const napIn = ms => { clearTimeout(nap); nap = setTimeout(() => { if (!playing) ctx.suspend(); }, ms); };
 function boot() {
   if (navigator.audioSession) navigator.audioSession.type = 'playback';
   ctx = new (window.AudioContext || window.webkitAudioContext)();
   out = ctx.createGain(); out.gain.value = 0;
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = .01; comp.release.value = .25;
   out.connect(comp).connect(ctx.destination);
-  bus = ctx.createGain(); bus.connect(out);
-  const verb = ctx.createConvolver(), wet = ctx.createGain(); wet.gain.value = .22;
-  verb.buffer = stone(); bus.connect(verb).connect(wet).connect(out);
+  room = ctx.createConvolver(); const wet = ctx.createGain(); wet.gain.value = .22;
+  room.buffer = stone(); room.connect(wet).connect(out);
+  freshBus();
   bank = Object.fromEntries(Object.keys(KIT).map(k => [k, make(k)]));
 }
 function hit(b, t, g, pan = 0, rate = 1, to = bus) {
@@ -178,7 +185,7 @@ function show(e) {
 const listen = $$('[data-listen]'), player = $('#player'), air = $('#on-air');
 function start() {
   if (!ctx) boot();
-  ctx.resume();
+  ctx.resume(); freshBus(); stale = false;
   playing = true; clearInterval(timer);
   next = dronAt = ctx.currentTime + .12; next += form === 'japa' ? .3 : .9; queue = [];
   step -= step % 16;
@@ -189,7 +196,7 @@ function start() {
 function stop() {
   playing = false; clearInterval(timer); cancelAnimationFrame(raf); queue = [];
   const t = ctx.currentTime; out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t); out.gain.linearRampToValueAtTime(0, t + .35);
-  setTimeout(() => { if (!playing) ctx.suspend(); }, 420);
+  napIn(420); stale = true;              // what was still ringing must not come back with the next sound
   brass.style.transform = ''; paint();
 }
 // the small player steps in only when no other Listen button is on screen
@@ -253,6 +260,7 @@ $$('#forms button').forEach(b => b.addEventListener('click', () => {
 $$('[data-hear]').forEach(b => b.addEventListener('click', () => {
   if (!ctx) boot();
   ctx.resume(); out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(1, ctx.currentTime);
+  if (!playing) { if (stale) freshBus(); stale = false; napIn(7000); }
   const t = ctx.currentTime + .03;
   b.classList.remove('rung'); b.offsetWidth; b.classList.add('rung');
   ({ tanpura() { [bank.pa, bank.sa, bank.sa, bank.low].forEach((s, i) => hit(s, t + i * .55, .85)); },
@@ -272,7 +280,7 @@ for (const k of ['pointerup', 'pointercancel']) stage.addEventListener(k, () => 
 spin.addEventListener('input', () => frame(+spin.value));
 frame(+spin.value);
 // its 36 pictures load only as you get near
-new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { sprite.classList.add('near'); o.disconnect(); } }, { rootMargin: '900px' }).observe(stage);
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { sprite.classList.add('near'); o.disconnect(); } }, { rootMargin: '2000px' }).observe(stage);
 
 setBeads(0); layRing();
 document.fonts?.ready.then(layRing);
