@@ -33,8 +33,8 @@ function aim(i, still) {
 }
 function setBeads(n) {
   beads = n;
-  told.style.strokeDasharray = n ? '0 1 '.repeat(n - 1) + '0 300' : '0 0 0 300';
-  told.style.visibility = n ? '' : 'hidden';
+  told.style.strokeDasharray = '.01 .99 '.repeat(Math.max(n - 1, 0)) + '.01 300';
+  told.style.visibility = n ? 'visible' : 'hidden';
   $('#p-bead').textContent = n;
 }
 
@@ -49,9 +49,16 @@ const FORMS = {
 };
 let ctx, out, bus, bank, timer, raf, playing = false, form = 'kirtan', next = 0, step = 0, dronAt = 0, dronI = 0, queue = [];
 
+const SR = 44100;                              // fixed, so sounds can be made before there is a context
 function buffer(sec, fn) {
-  const n = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
-  fn(d, ctx.sampleRate, n); return b;
+  const n = Math.floor(SR * sec), b = new AudioBuffer({ length: n, sampleRate: SR }), d = b.getChannelData(0);
+  fn(d, SR, n); return b;
+}
+// add one decaying sine to d; both the sine and the decay are stepped, which is far cheaper than calling sin and exp
+function partial(d, sr, f, amp, dec, phase, bloom) {
+  const w = 6.28318 * f / sr, c = 2 * Math.cos(w), k = Math.exp(-1 / (sr * dec)), m = bloom ? Math.exp(-1 / (sr * bloom)) : 0;
+  let a = Math.sin(phase - w), b = Math.sin(phase), e = amp, o = 1;
+  for (let i = 0, n = d.length; i < n; i++) { d[i] += e * (bloom ? 1 - o : 1) * b; const s = c * b - a; a = b; b = s; e *= k; o *= m; if (e < 1e-5) break; }
 }
 function normal(d, to) { let m = 0; for (const x of d) m = Math.max(m, Math.abs(x)); for (let i = 0; i < d.length; i++) d[i] *= to / m; }
 function string(f) {                          // plucked string with the tanpura's buzzing bridge
@@ -59,7 +66,7 @@ function string(f) {                          // plucked string with the tanpura
     for (let h = 1; h <= 26; h++) {
       const fh = f * h * Math.sqrt(1 + .00006 * h * h); if (fh > 7000) break;
       const bloom = .05 + h * .045, dec = 2.6 / (1 + h * .055), amp = (h === 1 ? .7 : 1) / h ** .62, p = h * 1.7;
-      for (let i = 0; i < n; i++) { const t = i / sr; d[i] += amp * (1 - Math.exp(-t / bloom)) * Math.exp(-t / dec) * Math.sin(6.28318 * fh * t + p); }
+      partial(d, sr, fh, amp, dec, p, bloom);
     }
     for (let i = 0; i < n; i++) d[i] *= Math.min(1, i / (sr * .004)) * Math.min(1, (n - i) / (sr * .3));
     normal(d, .5);
@@ -68,7 +75,7 @@ function string(f) {                          // plucked string with the tanpura
 function bell(dec, len, bright) {             // a small thick cymbal: inharmonic, slightly beating
   const parts = [[2210, 1], [2222, .8], [3480, .7], [3497, .5], [5120, .55], [6890, .4], [8740, .28], [10950, .16]];
   return buffer(len, (d, sr, n) => {
-    parts.forEach(([f, a], k) => { const td = dec / (1 + k * .32), g = a * (k > 3 ? bright : 1); for (let i = 0; i < n; i++) { const t = i / sr; d[i] += g * Math.exp(-t / td) * Math.sin(6.28318 * f * t + k); } });
+    parts.forEach(([f, a], k) => { partial(d, sr, f, a * (k > 3 ? bright : 1), dec / (1 + k * .32), k); });
     for (let i = 0; i < sr * .004; i++) d[i] += (Math.random() * 2 - 1) * .5 * (1 - i / (sr * .004));
     for (let i = 0; i < n; i++) d[i] *= Math.min(1, (n - i) / (sr * .05));
     normal(d, .5);
@@ -85,6 +92,21 @@ function skin(f0, f1, dec, slap) {            // drum head: pitch falls as the s
     normal(d, .7);
   });
 }
+const KIT = {
+  pa: () => string(hz(-5)), sa: () => string(hz(0)), low: () => string(hz(-12)), tik: () => bell(.05, .3, .8), ting: () => bell(.62, 2.6, 1),
+  ghe: () => skin(150, 78, .17, .12), na: () => skin(430, 372, .075, .35), tok: () => skin(980, 900, .016, .25),
+};
+const made = {}, make = k => made[k] ||= KIT[k]();
+function stone() {                            // the echo of a small stone room; an echo must match the device's own rate
+  const len = Math.floor(ctx.sampleRate * 1.9), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let lp = 0; for (let i = 0; i < len; i++) { const t = i / len, u = 1 - t; lp += ((Math.random() * 2 - 1) - lp) * (.55 - .42 * t); d[i] = lp * u * u * u; } }
+  return ir;
+}
+// tune up one sound at a time while the page is idle, so the first tap answers at once
+const rest = window.requestIdleCallback || (f => setTimeout(f, 60));
+function warm() { const k = Object.keys(KIT).find(k => !made[k]); if (k) rest(() => { make(k); warm(); }); }
+addEventListener('load', () => setTimeout(warm, 400));
+
 function boot() {
   if (navigator.audioSession) navigator.audioSession.type = 'playback';
   ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -92,12 +114,9 @@ function boot() {
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = .01; comp.release.value = .25;
   out.connect(comp).connect(ctx.destination);
   bus = ctx.createGain(); bus.connect(out);
-  // a small stone room
   const verb = ctx.createConvolver(), wet = ctx.createGain(); wet.gain.value = .22;
-  const len = Math.floor(ctx.sampleRate * 1.9), ir = ctx.createBuffer(2, len, ctx.sampleRate);
-  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let lp = 0; for (let i = 0; i < len; i++) { const t = i / len; lp += ((Math.random() * 2 - 1) - lp) * (.55 - .42 * t); d[i] = lp * (1 - t) ** 3.2; } }
-  verb.buffer = ir; bus.connect(verb).connect(wet).connect(out);
-  bank = { pa: string(hz(-5)), sa: string(hz(0)), low: string(hz(-12)), tik: bell(.05, .3, .8), ting: bell(.62, 2.6, 1), ghe: skin(150, 78, .17, .12), na: skin(430, 372, .075, .35), tok: skin(980, 900, .016, .25) };
+  verb.buffer = stone(); bus.connect(verb).connect(wet).connect(out);
+  bank = Object.fromEntries(Object.keys(KIT).map(k => [k, make(k)]));
 }
 function hit(b, t, g, pan = 0, rate = 1, to = bus) {
   const s = ctx.createBufferSource(), a = ctx.createGain(); s.buffer = b; s.playbackRate.value = rate; a.gain.value = g; s.connect(a);
@@ -113,7 +132,9 @@ function reed(semi, t, dur, g, to = bus) {    // harmonium: two reeds a hair apa
   for (const c of [-4, 4]) { const o = ctx.createOscillator(); o.setPeriodicWave(reedWave); o.frequency.value = hz(semi); o.detune.value = c; o.connect(a); o.start(t); o.stop(t + dur + .1); }
 }
 function schedule() {
-  const ahead = ctx.currentTime + (document.hidden ? 1.6 : .2), F = FORMS[form];
+  const now = ctx.currentTime, ahead = now + (document.hidden ? 1.6 : .2), F = FORMS[form];
+  if (next < now - .3) next = now + .05;      // the browser put us to sleep: carry on, don't catch up
+  if (dronAt < now - .3) dronAt = now + .05;
   while (dronAt < ahead) {                    // Pa, Sa, Sa, low Sa, never stopping
     hit([bank.pa, bank.sa, bank.sa, bank.low][dronI % 4], dronAt, F.drone * (dronI % 4 === 3 ? .95 : .7), [-.3, .1, .25, 0][dronI % 4], 1 + (dronI % 4 === 2 ? .0008 : 0));
     dronAt += [1.02, .82, .82, 1.5][dronI++ % 4];
@@ -186,6 +207,7 @@ function paint() {
   $('#p-what').textContent = !playing ? 'Paused' : isLive() ? 'Preview of a live session' : { kirtan: 'Kirtan', japa: 'Japa', bhajan: 'Bhajan' }[form] + ', from the playlist';
   $$('#forms li').forEach(li => { const on = playing && li.dataset.form === form; li.classList.toggle('now-on', on); $('button', li).setAttribute('aria-pressed', on); });
 }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && playing) ctx.resume(); });
 listen.forEach(b => b.addEventListener('click', () => playing ? stop() : start()));
 $('#disc').addEventListener('click', () => { if (playing) stop(); else { start(); hit(bank.ting, ctx.currentTime + .02, .3, 0, 1, out); } });
 // nobody is live yet, so the lamp doubles as a preview of what it will look like
@@ -232,6 +254,7 @@ $$('[data-hear]').forEach(b => b.addEventListener('click', () => {
   if (!ctx) boot();
   ctx.resume(); out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(1, ctx.currentTime);
   const t = ctx.currentTime + .03;
+  b.classList.remove('rung'); b.offsetWidth; b.classList.add('rung');
   ({ tanpura() { [bank.pa, bank.sa, bank.sa, bank.low].forEach((s, i) => hit(s, t + i * .55, .85)); },
      mridanga() { [[0, 1], [.2, 0], [.4, 0], [.6, 1], [.8, 1], [1, 0], [1.2, 0]].forEach(([d, l]) => hit(l ? bank.ghe : bank.na, t + d, l ? .7 : .28)); },
      harmonium() { [[0, 0], [.3, 4], [.6, 7]].forEach(([d, s]) => reed(s, t + d, 1.9 - d, .13)); },
@@ -240,13 +263,16 @@ $$('[data-hear]').forEach(b => b.addEventListener('click', () => {
 
 /* ---------- turn the earring ---------- */
 const spin = $('#spin'), sprite = $('#sprite'), stage = $('#stage');
-const frame = n => { n = (Math.round(n) % 36 + 36) % 36; sprite.style.backgroundPosition = `${n % 6 * 20}% ${Math.floor(n / 6) * 20}%`; return n; };
+const VIEWS = ['Front', 'Front and carved side', 'Carved side', 'Back and carved side', 'Back, with the clip', 'Back and carved side', 'Carved side', 'Front and carved side'];
+const frame = n => { n = (Math.round(n) % 36 + 36) % 36; sprite.style.backgroundPosition = `${n % 6 * 20}% ${Math.floor(n / 6) * 20}%`; spin.setAttribute('aria-valuetext', VIEWS[Math.round(n / 4.5) % 8]); return n; };
 let from = null;
 stage.addEventListener('pointerdown', e => { from = { x: e.clientX, n: +spin.value }; stage.setPointerCapture(e.pointerId); });
 stage.addEventListener('pointermove', e => { if (from) spin.value = frame(from.n + (e.clientX - from.x) / 11); });
 for (const k of ['pointerup', 'pointercancel']) stage.addEventListener(k, () => { from = null; });
 spin.addEventListener('input', () => frame(+spin.value));
 frame(+spin.value);
+// its 36 pictures load only as you get near
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { sprite.classList.add('near'); o.disconnect(); } }, { rootMargin: '900px' }).observe(stage);
 
 setBeads(0); layRing();
 document.fonts?.ready.then(layRing);
